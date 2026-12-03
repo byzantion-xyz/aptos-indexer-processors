@@ -81,7 +81,6 @@ fn establish_connection(database_url: &str) -> BoxFuture<ConnectionResult<AsyncP
 
         let cert = Certificate::from_pem(&cert).expect("Could not parse certificate");
         let connector = TlsConnector::builder()
-            .danger_accept_invalid_certs(true)
             .add_root_certificate(cert)
             .build()
             .expect("Could not build TLS connector");
